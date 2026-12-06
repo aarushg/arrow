@@ -1330,6 +1330,16 @@ class TestTzinfoParser:
             "(UTC+01:00) Amsterdam, Berlin, Bern, Rom, Stockholm, Wien"
         ) == timezone(timedelta(seconds=3600))
 
+    def test_parse_utc_offset_no_parens(self):
+        # Test utc+HH:MM and UTC+HH:MM formats without parentheses (issue #1108)
+        assert self.parser.parse("utc+05:30") == timezone(timedelta(hours=5, minutes=30))
+        assert self.parser.parse("UTC+05:30") == timezone(timedelta(hours=5, minutes=30))
+        assert self.parser.parse("utc-05:30") == timezone(timedelta(hours=-5, minutes=-30))
+        assert self.parser.parse("UTC-05:30") == timezone(timedelta(hours=-5, minutes=-30))
+        # Also test with single-digit hour
+        assert self.parser.parse("utc+5:30") == timezone(timedelta(hours=5, minutes=30))
+        assert self.parser.parse("UTC+5:30") == timezone(timedelta(hours=5, minutes=30))
+
     def test_parse_iso(self):
         assert self.parser.parse("01:00") == timezone(timedelta(seconds=3600))
         assert self.parser.parse("11:35") == timezone(

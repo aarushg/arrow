@@ -888,7 +888,7 @@ class TzinfoParser:
     """
 
     _TZINFO_RE: ClassVar[Pattern[str]] = re.compile(
-        r"^(?:\(UTC)*([\+\-])?(\d{2})(?:\:?(\d{2}))?"
+        r"^(?:\(?(?:[uU][tT][cC])\)?)?([\+\-])?(\d{1,2})(?:\:?(\d{2}))?"
     )
 
     @classmethod
